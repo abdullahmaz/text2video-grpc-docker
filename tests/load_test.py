@@ -8,6 +8,8 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import app.text2video_pb2 as pb2
 import app.text2video_pb2_grpc as pb2_grpc
 
+import utils.transport
+import utils.session
 def grpc_request(prompt, results, index):
     with grpc.insecure_channel('localhost:50051') as channel:
         stub = pb2_grpc.VideoGeneratorStub(channel)
